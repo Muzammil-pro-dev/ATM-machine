@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main">
+    <h2>ATM Machine</h2>
+
+<button>Withdraw</button>
+<ul id="notes"></ul>
+<h3 id="cash"></h3>
+<ul id="note"></ul>
+</div>
+    <script>
+            let btn = document.querySelector("button")
+    btn.addEventListener("click", () => {
+    withdraw();
+});
+
+    
+ let cash = [5000, 1000, 500, 100, 50, 20, 10];
+let available = document.querySelector("#cash");
+let notes = document.querySelector("#notes");
+let note = document.querySelector("#note");
+ 
+function withdraw() {
+    let amount = +prompt("Enter amount to withdraw:");
+    let remainAmount = amount;
+    let result = {};
+
+    for (let i = 0; i < cash.length; i++) {
+        let note = cash[i];
+        if (remainAmount >= note) {
+            result[note] = 1;
+            remainAmount -= note;
+        }
+    }
+
+    for (let i = 0; i < cash.length; i++) {
+        let note = cash[i];
+        if (remainAmount >= note) {
+            let count = Math.round(remainAmount / note);
+            if (result[note]) {
+                result[note] += count;
+            } else {
+                result[note] = count;
+            }
+            remainAmount -= note * count;
+        }
+    }
+
+    if (remainAmount > 9) {
+        alert("enter your amount round figure type: " + amount);
+    } else {
+        notes.style.padding = "5px 25px";
+        note.innerHTML += `<li>Amount:  ${amount} </li>`;
+        available.innerHTML = `<h3>Denominations Available:</h3>`;
+        for (let i = 0; i < cash.length; i++) {
+            let note = cash[i];
+
+            if (result[note]) {
+
+                notes.innerHTML += `<li>${note} X  ${result[note]}</li>`;
+            }
+        }
+    }
+}
+
+
+    </script>
+</body>
+</html>
